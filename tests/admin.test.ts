@@ -55,11 +55,12 @@ describe("súper panel", () => {
     expect(cambios(antes, antes)).toEqual({});
   });
 
-  it("agrupa comida por grupo y luego envíos y empaques", () => {
+  it("agrupa comida por grupo y luego servicios, envíos y empaques", () => {
     const lista = [
       leerProducto("a", { nombre: "Romeritos", group: "GUARNICIONES" }),
       leerProducto("b", { nombre: "Pavo Relleno", group: "AVES" }),
       leerProducto("e", { nombre: "Envío Coyoacán", categoria: "Envio" }),
+      leerProducto("s", { nombre: "Comida caliente", categoria: "Servicio" }),
       leerProducto("c", { nombre: "Jamón", group: "CARNES" }),
       leerProducto("f", { nombre: "Charola chica", categoria: "Empaque" }),
       leerProducto("d", { nombre: "Pato", group: "AVES", estaDisponible: true }),
@@ -68,6 +69,7 @@ describe("súper panel", () => {
       ["AVES", ["d", "b"]],
       ["CARNES", ["c"]],
       ["GUARNICIONES", ["a"]],
+      ["SERVICIO", ["s"]],
       ["ENVIO", ["e"]],
       ["EMPAQUE", ["f"]],
     ]);

@@ -161,7 +161,7 @@ export const componenteNuevo = (): ComponenteAdmin => ({
 });
 
 /** Mismos valores que los enums de la app (CategoryType, GroupType, SaleType, PresentationType). */
-export const CATEGORIAS = ["Comida", "Envio", "Empaque"] as const;
+export const CATEGORIAS = ["Comida", "Servicio", "Envio", "Empaque"] as const;
 export type Categoria = (typeof CATEGORIAS)[number];
 export const GRUPOS = ["AVES", "CARNES", "PASTAS", "GUARNICIONES", "MAQUILAS", "POSTRES", "OTROS"];
 export const UNIDADES = ["Kg", "Pza", "Lt", "Envio"];
@@ -179,10 +179,11 @@ export const PRESENTACIONES = [
   "Sin presentación",
 ];
 
-/** Secciones de la lista: los grupos de comida y luego envíos y empaques. */
-const SECCIONES = [...GRUPOS, "ENVIO", "EMPAQUE"];
+/** Secciones de la lista: los grupos de comida y luego servicios, envíos y empaques. */
+const SECCIONES = [...GRUPOS, "SERVICIO", "ENVIO", "EMPAQUE"];
 
 export function nombreGrupo(grupo: string): string {
+  if (grupo === "SERVICIO") return "Servicios";
   if (grupo === "ENVIO") return "Envíos";
   if (grupo === "EMPAQUE") return "Empaques";
   const g = grupo.toUpperCase();
