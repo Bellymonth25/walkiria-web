@@ -178,8 +178,8 @@ export const tiposCena: Record<TipoCena, { nombre: string; extras: Record<ExtraC
  * Gramajes confirmados con el equipo. La charola (mediana) se cobra aparte.
  */
 export const combo = {
-  /** Se ofrece en las cenas sugeridas hasta este número de personas. */
-  hastaPersonas: 5,
+  /** Tope de personas cuando la app todavía no publica la receta (el panel manda: `personas.maximo`). */
+  hastaPersonas: 15,
   /** Personas con que se agrega desde la lista de productos. */
   personasDefault: 4,
   /** Mínimo de personas del combo (con menos ya no tiene caso: van 2 piernas). */

@@ -24,8 +24,8 @@ la maquila (precio, relleno y la lista de "¿Qué nos trae?") y los datos del ne
   bacalao y chapatas). El cliente puede prender o apagar romeritos, bacalao, chapatas y postre.
   Un extra cuyo producto se eliminó, se ocultó o está agotado deja de ofrecerse, y el texto de cada cena
   ("Lo de la básica + …") se arma solo con lo que sí se puede pedir.
-- `combo` en `temporada.ts`: Combo Pavo (pechuga, relleno y 2 piernas en una charola) para 5 personas
-  o menos. Su precio sale de los precios por kilo de pechuga, relleno y pierna (`src/lib/combo.ts`),
+- `combo` en `temporada.ts`: Combo Pavo (pechuga, relleno y 2 piernas en una charola) para cualquier número de personas (charola chica, mediana o grande; el máximo se cambia en el súper panel)
+  Su precio sale de los precios por kilo de pechuga, relleno y pierna (`src/lib/combo.ts`),
   y el mensaje de WhatsApp lleva el desglose para producción. Se agota si falta cualquiera de sus partes.
 - En "Tu pedido" cada producto se sube, baja o quita ahí mismo; el nombre lleva al producto en la lista.
 

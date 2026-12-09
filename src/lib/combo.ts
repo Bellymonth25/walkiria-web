@@ -62,7 +62,7 @@ export function recetaDe(p: Producto): RecetaResuelta | null {
   return {
     personas: { minimo: combo.minPersonas, alAgregar: combo.personasDefault, maximo: combo.hastaPersonas },
     redondeoKg: 0.125,
-    empaque: { alAgregar: "CHAROLA_MEDIANA", permitidos: ["CHAROLA_MEDIANA"] },
+    empaque: { alAgregar: "CHAROLA_MEDIANA", permitidos: ["CHAROLA_CHICA", "CHAROLA_MEDIANA", "CHAROLA_GRANDE"] },
     partes: [
       parte("pechuga", `Pechuga de pavo ${combo.versionPechuga.toLowerCase()}`, {
         cantidad: combo.pechugaKgPorPersona,

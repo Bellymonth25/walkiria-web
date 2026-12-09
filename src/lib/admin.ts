@@ -111,11 +111,11 @@ export const NOMBRE_EMPAQUE: Record<string, string> = {
   BOLSA: "Bolsa",
 };
 
-/** Receta nueva, con lo que casi siempre aplica (el Combo Pavo de 2 a 5 personas). */
+/** Receta nueva, con lo que casi siempre aplica (el Combo Pavo de 2 a 15 personas, en cualquier charola). */
 export const recetaNueva = (): RecetaAdmin => ({
-  personas: { minimo: 2, alAgregar: 4, maximo: 5 },
+  personas: { minimo: 2, alAgregar: 4, maximo: 15 },
   redondeoKg: 0.125,
-  empaque: { alAgregar: "CHAROLA_MEDIANA", permitidos: ["CHAROLA_CHICA", "CHAROLA_MEDIANA"] },
+  empaque: { alAgregar: "CHAROLA_MEDIANA", permitidos: ["CHAROLA_CHICA", "CHAROLA_MEDIANA", "CHAROLA_GRANDE"] },
   instrucciones: "",
   componentes: [],
 });
