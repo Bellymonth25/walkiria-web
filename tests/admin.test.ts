@@ -289,7 +289,7 @@ describe("receta en el súper panel", () => {
     // 295 + 200 + 1.4 × 200
     expect(v.total).toBe(775);
     // Nunca pasa del máximo de personas de la receta
-    expect(vistaPreviaReceta(recetaCombo(), 9, catalogoCombo).texto).toContain("Para 5:");
+    expect(vistaPreviaReceta(recetaCombo(), 99, catalogoCombo).texto).toContain("Para 30:");
   });
 });
 

@@ -102,12 +102,11 @@ describe("productos eliminados en el panel", () => {
       ["PROD_017", pub({ nombre: "Pechuga de Pavo Mechada", precio: 590 })],
       ["PROD_018", pub({ nombre: "Pechuga de Pavo Adobada", precio: 590, oculto: true })],
       ["PROD_019", pub({ nombre: "Pechuga de Pavo Horneada", precio: 590 })],
-      ["PROD_020", pub({ nombre: "Pechuga de Pavo Ahumada", precio: 590, grupo: "CARNES" })],
     ]);
     const l = aplicarCatalogo(productos, c);
-    expect(buscar(l, "pechuga-pavo")).toMatchObject({ versiones: ["Horneada", "Mechada", "Ahumada"], descripcion: "Horneada, mechada o ahumada." });
-    // La ahumada ya no sale suelta (antes caía en Cerdo).
-    expect(l.find((p) => p.id === "fs-prod_020")).toBeUndefined();
+    expect(buscar(l, "pechuga-pavo")).toMatchObject({ versiones: ["Horneada", "Mechada"], descripcion: "Horneada o mechada." });
+    // La pechuga ahumada ya no es parte de la pechuga de la página.
+    expect(buscar(l, "pechuga-pavo")?.versiones).not.toContain("Ahumada");
   });
 
   it("lee oculto del documento publicado", () => {

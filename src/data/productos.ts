@@ -29,11 +29,11 @@ export const productos: readonly Producto[] = [
   { id: "pavo-adobado", nombre: "Pavo Adobado", categoria: "pavo", unidad: "kg", precio: 400, descripcion: "Enchilado.", pavoEntero: true, firebaseIds: ["PROD_002"], ...foto("pavo-adobado") },
   { id: "pavo-ahumado", nombre: "Pavo Ahumado", categoria: "pavo", unidad: "kg", precio: 400, pavoEntero: true, soloCompleto: true, firebaseIds: ["PROD_003"], ...foto("pavo-ahumado") },
   // Con Firestore, la descripción se arma con las versiones que estén en el panel.
-  { id: "pechuga-pavo", nombre: "Pechuga de Pavo", categoria: "pavo", unidad: "kg", precio: 590, descripcion: "Horneada, adobada, mechada o ahumada.", versiones: ["Horneada", "Adobada", "Mechada", "Ahumada"], versionIds: ["PROD_019", "PROD_018", "PROD_017", "PROD_020"], firebaseIds: ["PROD_017", "PROD_018", "PROD_019", "PROD_020"], ...foto("pechuga-pavo-horneada") },
+  { id: "pechuga-pavo", nombre: "Pechuga de Pavo", categoria: "pavo", unidad: "kg", precio: 590, descripcion: "Horneada, adobada o mechada.", versiones: ["Horneada", "Adobada", "Mechada"], versionIds: ["PROD_019", "PROD_018", "PROD_017"], firebaseIds: ["PROD_017", "PROD_018", "PROD_019"], ...foto("pechuga-pavo-horneada") },
   { id: "pierna-pavo", nombre: "Pierna de Pavo", categoria: "pavo", unidad: "kg", precio: 200, descripcion: "Horneada o adobada.", versiones: ["Horneada", "Adobada"], firebaseIds: ["PROD_032"] },
   // Combo para familias chicas. Sale solo si en el panel existe un producto llamado "Combo Pavo";
   // su precio no se usa: sale de pechuga, relleno y pierna.
-  { id: "combo-pavo", nombre: "Combo Pavo", categoria: "pavo", unidad: "pza", precio: 0, descripcion: "Pechuga de pavo, relleno y 2 piernas de pavo en una misma charola. Ideal para 5 personas o menos. El precio varía según el peso de las piernas.", combo: { pechuga: 590, relleno: 400, pierna: 200 }, firebaseIds: [] },
+  { id: "combo-pavo", nombre: "Combo Pavo", categoria: "pavo", unidad: "pza", precio: 0, descripcion: "Pechuga de pavo, relleno y 2 piernas de pavo en una misma charola. En charola chica, mediana o grande, para las personas que sean. El precio varía según el peso de las piernas.", combo: { pechuga: 590, relleno: 400, pierna: 200 }, firebaseIds: [] },
   { id: "pavo-horneado", nombre: "Pavo Horneado Sin Relleno", categoria: "pavo", unidad: "kg", precio: 400, pavoEntero: true, firebaseIds: ["PROD_052"] },
   { id: "pato-naranja", nombre: "Pato a la Naranja", categoria: "pavo", unidad: "kg", precio: 500, descripcion: "Relleno de manzanas. Se pide por pato y se cobra por peso: cada uno pesa de 1.8 a 2.4 kg aprox.", pieza: { nombre: "pato", plural: "patos", kgMin: 1.8, kgMax: 2.4, kgEstimado: 2 }, firebaseIds: ["PROD_007"] },
 

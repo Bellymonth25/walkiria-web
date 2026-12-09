@@ -3,8 +3,7 @@ import { calculadora as cfg, combo as cfgCombo, tiposCena, type ExtraCena, type 
 import { calcularCena, pavoPermitido, pavosCena, repartirCarne, type Cena } from "../lib/calculadora";
 import { dinero, escapar, kilos } from "../lib/formato";
 import { importeProducto, kgMinimoPavo, nuevaLinea, presentaciones, resumenEmpaques } from "../lib/pedido";
-import { desgloseCombo, type ParteCombo } from "../lib/combo";
-import { textoDesglose } from "../lib/combo";
+import { desgloseCombo, maxPersonasCombo, minPersonasCombo, textoDesglose, type ParteCombo } from "../lib/combo";
 
 /** "Pechuga 0.5 kg" / "2 piernas": lo que cabe en el renglón del plan de la calculadora. */
 const textoParteCorto = (x: ParteCombo): string =>
@@ -99,7 +98,7 @@ export function iniciarCalculadora(
   /** Combo Pavo en lugar de la carne (solo en cenas chicas). */
   let conCombo = false;
   const prodCombo = p("combo-pavo");
-  const comboPosible = () => !!prodCombo && !agotado(prodCombo) && total() >= cfgCombo.minPersonas && total() <= cfgCombo.hastaPersonas;
+  const comboPosible = () => !!prodCombo && !agotado(prodCombo) && total() >= minPersonasCombo(prodCombo) && total() <= maxPersonasCombo(prodCombo);
   const usaCombo = () => conCombo && comboPosible();
   let presentacion: Presentacion = "acrilico";
 
@@ -270,7 +269,7 @@ export function iniciarCalculadora(
     const precio = dinero(Math.round(d.importe));
     caja.classList.toggle("on", usaCombo());
     caja.innerHTML = `<div class="calc-combo-txt">
-        <span class="calc-combo-tag">${usaCombo() ? "✓ En tu cena" : `Para ${cfgCombo.hastaPersonas} personas o menos`}</span>
+        <span class="calc-combo-tag">${usaCombo() ? "✓ En tu cena" : "En charola chica, mediana o grande"}</span>
         <b>Combo Pavo</b>
         <span>${escapar(textoDesglose(prodCombo!, { cantidad: d.personas }))}, todo en una misma charola. Aprox. <b class="num">${precio}</b> para ${d.personas}.</span>
       </div>
