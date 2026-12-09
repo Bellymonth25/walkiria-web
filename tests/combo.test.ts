@@ -20,7 +20,7 @@ describe("Combo Pavo (sin receta publicada)", () => {
     expect(kg(2, "pechuga")).toBe(0.25); // mínimo 250 g
     expect(kg(3, "pechuga")).toBe(0.375); // de 125 en 125 g
     expect(desgloseCombo(combo, { cantidad: 9 }).personas).toBe(9); // ya no se limita a 5
-    expect(desgloseCombo(combo, { cantidad: 99 }).personas).toBe(30); // tope de la configuración
+    expect(desgloseCombo(combo, { cantidad: 99 }).personas).toBe(15); // tope de la configuración
   });
   it("precio con los precios por kilo de cada parte, más una charola mediana", () => {
     // 0.5 × 590 + 0.5 × 400 + 1.4 × 200
@@ -38,9 +38,9 @@ describe("Combo Pavo (sin receta publicada)", () => {
     ]));
     expect(c.find((p) => p.id === "combo-pavo")!.combo!.pierna).toBe(250);
   });
-  it("+ y − entre 2 y 30 personas", () => {
+  it("+ y − entre 2 y 15 personas", () => {
     expect(aumentar(combo, 5)).toBe(6);
-    expect(aumentar(combo, 30)).toBe(30);
+    expect(aumentar(combo, 15)).toBe(15);
     expect(disminuir(combo, 3)).toBe(2);
     expect(disminuir(combo, 2)).toBe(0);
   });

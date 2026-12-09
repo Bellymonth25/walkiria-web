@@ -179,7 +179,7 @@ export const tiposCena: Record<TipoCena, { nombre: string; extras: Record<ExtraC
  */
 export const combo = {
   /** Tope de personas cuando la app todavía no publica la receta (el panel manda: `personas.maximo`). */
-  hastaPersonas: 30,
+  hastaPersonas: 15,
   /** Personas con que se agrega desde la lista de productos. */
   personasDefault: 4,
   /** Mínimo de personas del combo (con menos ya no tiene caso: van 2 piernas). */
