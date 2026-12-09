@@ -181,6 +181,18 @@ Para probar en local: `galeria.html?agotados=PROD_009&ocultos=PROD_001` (tambié
 Si existe `public/img/cena.jpg` se muestra como banda debajo del servicio de maquila
 (proporción 21:8, se recorta al centro). Si no existe, no aparece nada.
 
+## Datos para la factura (`factura.html`)
+
+Página a la que llega el cliente con el link que caja le manda por WhatsApp desde la app
+(hoja «Factura» del pedido): `factura.html?t=<token>` (`&dev=1` si viene de la app DEV, y entonces usa el
+proyecto `walkiria-os-dev`). No usa el SDK: llama por `fetch` a las Cloud Functions callables del repo de
+la app `facturaDatos` (folio, nombre, total y datos ya capturados) y `guardarDatosFiscales` (valida y
+guarda en el pedido y en el cliente; el pedido pasa a «Lista para facturar»). La lógica pura (catálogo de
+régimen y uso del SAT, validación) está en `src/lib/factura.ts` y es la misma que la app y la function.
+No sale en el menú y lleva `noindex`. Necesita esas dos functions desplegadas.
+
+Para probarla sin functions: abrir la página con cualquier `t` muestra «Este link no es válido».
+
 ## Desarrollo
 
 ```bash
