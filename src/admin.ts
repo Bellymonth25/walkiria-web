@@ -2,7 +2,7 @@ import "./styles.css";
 import "./admin.css";
 import { initializeApp } from "firebase/app";
 import { getAuth, onAuthStateChanged, signInWithEmailAndPassword, signOut, type User } from "firebase/auth";
-import { collection, deleteDoc, doc, getDoc, getDocs, getFirestore, onSnapshot, runTransaction, serverTimestamp, updateDoc, type Unsubscribe } from "firebase/firestore";
+import { collection, deleteDoc, doc, getDoc, getDocs, getFirestore, onSnapshot, runTransaction, serverTimestamp, setDoc, updateDoc, type Unsubscribe } from "firebase/firestore";
 import { getDownloadURL, getStorage, ref, uploadBytes } from "firebase/storage";
 import { firebaseWeb } from "./data/temporada";
 import {
@@ -47,6 +47,7 @@ import {
   asignarClaves,
 } from "./lib/admin";
 import { dinero, escapar } from "./lib/formato";
+import { ZONAS_DE_SIEMPRE, aDocumentoZonas, leerZonas, listaATexto, textoALista, validarZonas, zonaNueva, type ZonaEnvioAdmin } from "./lib/envios";
 import { productos as productosWeb } from "./data/productos";
 import { fotosPlatillos } from "./data/galeria";
 import type { Encuadre, FotoProducto } from "./types";
@@ -334,6 +335,97 @@ function iniciar(): void {
     if (q) pedirEliminar(q);
   });
   $("#nuevo").addEventListener("click", () => abrirFicha(productoNuevo(siguienteId(lista.map((p) => p.id))), true));
+
+  // ---------- Zonas de envío (config/envios) ----------
+  const zonasDialogo = $<HTMLDialogElement>("#zonas");
+  const zonasLista = $("#zonasLista");
+  const zonasError = $("#errorZonas");
+  const zonasGuardar = $<HTMLButtonElement>("#guardarZonas");
+  let zonas: ZonaEnvioAdmin[] = [];
+
+  function pintarZonas(): void {
+    zonasLista.innerHTML = zonas
+      .map(
+        (z, i) => `<fieldset class="adm-zona" data-i="${i}">
+          <div class="adm-zona-top">
+            <label>Zona<input type="text" data-campo="nombre" value="${escapar(z.nombre)}" placeholder="Sur" autocomplete="off"></label>
+            <label>Costo<input type="number" data-campo="costo" value="${z.costo}" min="0" step="1" inputmode="decimal"></label>
+          </div>
+          <label>Alcaldías<textarea data-campo="alcaldias" placeholder="Una por renglón">${escapar(listaATexto(z.alcaldias))}</textarea></label>
+          <label>Colonias que van aquí aunque su alcaldía sea de otra zona<textarea data-campo="colonias" placeholder="Una por renglón (opcional)">${escapar(listaATexto(z.colonias))}</textarea></label>
+          <button class="btn adm-peligro btn-sm" type="button" data-quitar="${i}">Quitar zona</button>
+        </fieldset>`,
+      )
+      .join("");
+  }
+
+  /** Pasa lo escrito en pantalla a `zonas` (antes de agregar, quitar o guardar). */
+  function leerPantallaZonas(): void {
+    zonasLista.querySelectorAll<HTMLElement>(".adm-zona").forEach((el) => {
+      const z = zonas[Number(el.dataset.i)];
+      if (!z) return;
+      const campo = (c: string) => el.querySelector<HTMLInputElement | HTMLTextAreaElement>(`[data-campo="${c}"]`)!.value;
+      z.nombre = campo("nombre");
+      z.costo = campo("costo").trim() === "" ? NaN : Number(campo("costo"));
+      z.alcaldias = textoALista(campo("alcaldias"));
+      z.colonias = textoALista(campo("colonias"));
+    });
+  }
+
+  $("#abrirZonas").addEventListener("click", async () => {
+    const boton = $<HTMLButtonElement>("#abrirZonas");
+    boton.disabled = true;
+    try {
+      const guardadas = leerZonas((await getDoc(doc(db, "config", "envios"))).get("zonas"));
+      zonas = (guardadas.length ? guardadas : ZONAS_DE_SIEMPRE).map((z) => ({ ...z, alcaldias: [...z.alcaldias], colonias: [...z.colonias] }));
+      $("#zonasNota").hidden = guardadas.length > 0;
+      zonasError.hidden = true;
+      pintarZonas();
+      zonasDialogo.showModal();
+    } catch (err) {
+      console.error("admin: no se pudieron leer las zonas de envío", err);
+      aviso(`No se pudieron leer las zonas (${(err as { code?: string }).code ?? "error"}).`, true);
+    } finally {
+      boton.disabled = false;
+    }
+  });
+  $("#zonaAgregar").addEventListener("click", () => {
+    leerPantallaZonas();
+    zonas.push(zonaNueva());
+    pintarZonas();
+    zonasLista.querySelector<HTMLInputElement>(".adm-zona:last-child [data-campo=nombre]")?.focus();
+  });
+  zonasLista.addEventListener("click", (e) => {
+    const i = (e.target as HTMLElement).closest<HTMLElement>("[data-quitar]")?.dataset.quitar;
+    if (i === undefined) return;
+    leerPantallaZonas();
+    zonas.splice(Number(i), 1);
+    pintarZonas();
+  });
+  $("#cerrarZonas").addEventListener("click", () => zonasDialogo.close());
+  $("#cancelarZonas").addEventListener("click", () => zonasDialogo.close());
+  $("#formZonas").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    leerPantallaZonas();
+    const problema = validarZonas(zonas);
+    zonasError.textContent = problema ?? "";
+    zonasError.hidden = !problema;
+    if (problema) return;
+    zonasGuardar.disabled = true;
+    ocupado(zonasGuardar, "Guardando");
+    try {
+      await setDoc(doc(db, "config", "envios"), { zonas: aDocumentoZonas(zonas), ...sello() }, { merge: true });
+      zonasDialogo.close();
+      aviso("✓ Zonas de envío guardadas. La app las toma en unos minutos.");
+    } catch (err) {
+      console.error("admin: no se pudieron guardar las zonas de envío", err);
+      zonasError.textContent = `No se pudieron guardar (${(err as { code?: string }).code ?? "error"}). Siguen como estaban.`;
+      zonasError.hidden = false;
+    } finally {
+      zonasGuardar.disabled = false;
+      zonasGuardar.textContent = "Guardar";
+    }
+  });
 
   // ---------- Ficha ----------
   const ficha = $<HTMLDialogElement>("#ficha");

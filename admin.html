@@ -49,7 +49,10 @@
     <div class="adm-head">
       <div class="adm-titulo">
         <h1>Productos</h1>
-        <button class="btn btn-gold btn-sm" id="nuevo" type="button">+ Nuevo producto</button>
+        <div class="adm-acciones">
+          <button class="btn btn-ghost btn-sm" id="abrirZonas" type="button">Zonas de envío</button>
+          <button class="btn btn-gold btn-sm" id="nuevo" type="button">+ Nuevo producto</button>
+        </div>
       </div>
       <!-- En celular la explicación empieza cerrada para dejar lugar a la lista; en compu siempre se ve. -->
       <details class="adm-ayuda" id="ayuda" open>
@@ -178,6 +181,27 @@
     <button class="btn btn-ghost" type="button" id="encCentrar">Centrar</button>
     <button class="btn btn-gold" type="button" id="encListo">Listo</button>
   </footer>
+</dialog>
+
+<!-- Zonas de envío a domicilio (config/envios): costo y alcaldías de cada zona -->
+<dialog id="zonas" class="adm-ficha adm-zonas" aria-labelledby="zonasTitulo">
+  <form id="formZonas" method="dialog" novalidate>
+    <header class="adm-ficha-top">
+      <h2 id="zonasTitulo">Zonas de envío</h2>
+      <button class="adm-cerrar" type="button" id="cerrarZonas" aria-label="Cerrar">✕</button>
+    </header>
+    <div class="adm-ficha-cuerpo">
+      <p class="adm-sub">La app elige sola la zona de un pedido a domicilio por la <b>alcaldía</b> de la dirección. Si no cae en ninguna, sale <b>no disponible, consultar</b>. Una <b>colonia</b> (como Santa Fe) gana sobre su alcaldía. Esto cambia la app; los precios de la página pública se cambian aparte.</p>
+      <p class="adm-sub" id="zonasNota" hidden>Todavía no hay zonas guardadas: estas son las de siempre. Al guardar se crean.</p>
+      <div id="zonasLista" class="adm-zonas-lista"></div>
+      <button class="btn btn-ghost btn-sm" type="button" id="zonaAgregar">+ Agregar zona</button>
+      <p class="adm-error" id="errorZonas" role="alert" hidden></p>
+    </div>
+    <footer class="adm-ficha-pie">
+      <button class="btn btn-ghost" type="button" id="cancelarZonas">Cancelar</button>
+      <button class="btn btn-gold" type="submit" id="guardarZonas">Guardar</button>
+    </footer>
+  </form>
 </dialog>
 
 <!-- Confirmar eliminar: hay que escribir el nombre -->
