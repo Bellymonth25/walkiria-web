@@ -90,7 +90,7 @@ export function combinarPavos(kg: number, minimo: number, permitirMedio: boolean
 }
 
 /**
- * Pavos de la cena. De 6 a 8 personas, medio pavo; desde 9, pavo entero de 0.55 kg por persona
+ * Pavos de la cena. De 6 a 8 personas, medio pavo; desde 9, pavo entero de 0.43 kg por persona
  * (al medio kilo hacia arriba, nunca menos del mínimo) y, si pasa de 9 kg, repartido en varios (a veces un pavo y un medio).
  * Si la carne se reparte entre varias (`partes`), al pavo le toca su parte y puede quedar en medio pavo.
  */
