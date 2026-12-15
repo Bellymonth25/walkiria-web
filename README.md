@@ -70,6 +70,24 @@ Página sin enlace en el menú (y con `noindex`) en `lawalkiria.com.mx/admin.htm
 - La web se entera por `onProductWritten` → `publicWeb/disponibilidad` (nombre, precio de
   menudeo, foto, grupo y unidad de cada producto de comida; nunca mayoreo). Ver `src/lib/catalogo.ts`.
 
+### Zonas de envío (botón "Zonas de envío")
+
+Edita `config/envios.zonas`, que lee la **app** para elegir sola la zona de envío de un pedido a
+domicilio: cada zona tiene nombre, costo, alcaldías y, opcional, colonias que van en esa zona aunque su
+alcaldía sea de otra (Santa Fe). Se pueden cambiar costos y alcaldías, agregar y quitar zonas. Una
+dirección que no cae en ninguna sale como "no disponible, consultar". Sin documento, la app usa las
+zonas de siempre (las que muestra el panel la primera vez). Guarda quién y cuándo. Los precios de la
+página pública (`zonas` en `temporada.ts`) son aparte y no se tocan desde aquí.
+
+Necesita esta regla en `config` (además de la lectura para empleados que ya tiene):
+
+```
+match /config/{doc} {
+  allow read: if esEmpleado();
+  allow write: if esSuperadmin() && doc == 'envios';
+}
+```
+
 ### Reglas de Firestore
 
 Las reglas de Firebase se suman (si una permite, pasa); por eso la regla general excluye
