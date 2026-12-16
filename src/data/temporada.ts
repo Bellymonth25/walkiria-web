@@ -145,7 +145,7 @@ export const calculadora = {
   /** De 6 a 8 personas, medio pavo; desde aquí, pavo entero (y ya se ofrece el ahumado, que solo se vende completo). */
   desdePavoCompleto: 9,
   /** Kilos de pavo entero por persona (con hueso). Se redondea al medio kilo hacia arriba, sin bajar del mínimo. */
-  porcionPavoKg: 0.55,
+  porcionPavoKg: 0.43,
   /** Desde este número de personas se puede repartir la carne en varias (mitad y mitad). */
   desdeVariasCarnes: 6,
   maxCarnes: 3,

@@ -388,18 +388,18 @@ describe("pavo por número de personas", () => {
   it("de 6 a 8 personas, medio pavo", () => {
     for (const n of [6, 7, 8]) expect(pavosCena(n, n, 1, 6, true)).toEqual(medio);
   });
-  it("de 9 en adelante, pavo entero de 0.55 kg por persona y mínimo 6 kg", () => {
+  it("de 9 en adelante, pavo entero de 0.43 kg por persona y mínimo 6 kg", () => {
     expect(pavosCena(9, 9, 1, 6, true)).toEqual(completo(6));
-    expect(pavosCena(10, 10, 1, 6, true)).toEqual(completo(6));
-    expect(pavosCena(11, 11, 1, 6, true)).toEqual(completo(6.5));
-    expect(pavosCena(12, 12, 1, 6, true)).toEqual(completo(7));
-    expect(pavosCena(14, 14, 1, 6, true)).toEqual(completo(8));
+    expect(pavosCena(13, 13, 1, 6, true)).toEqual(completo(6)); // 5.6 kg → mínimo
+    expect(pavosCena(14, 14, 1, 6, true)).toEqual(completo(6.5)); // 6.02 kg
+    expect(pavosCena(16, 16, 1, 6, true)).toEqual(completo(7)); // 6.88 kg → pavo de 7 kg para ~16 personas
+    expect(pavosCena(18, 18, 1, 6, true)).toEqual(completo(8));
   });
   it("si pasa de 9 kg se reparte en dos pavos", () => {
-    expect(pavosCena(16, 16, 1, 6, true)).toEqual(completo(9)); // 8.8 kg → un pavo de 9
+    expect(pavosCena(20, 20, 1, 6, true)).toEqual(completo(9)); // 8.6 kg → un pavo de 9
     // Se prefiere un pavo y un medio pavo antes que dos pavos que sobren mucho.
-    expect(pavosCena(17, 17, 1, 6, true)).toEqual([...completo(6), medio[0]]); // 9.35 kg → 6 kg + medio pavo
-    expect(pavosCena(20, 20, 1, 6, true)).toEqual([...completo(7.5), medio[0]]); // 11 kg → 7.5 kg + medio pavo
+    expect(pavosCena(21, 21, 1, 6, true)).toEqual([...completo(6), medio[0]]); // 9.03 kg → 6 kg + medio pavo
+    expect(pavosCena(24, 24, 1, 6, true)).toEqual([...completo(7), medio[0]]); // 10.3 kg → 7 kg + medio pavo
   });
   it("el ahumado no tiene medio pavo: se reparte solo en pavos enteros", () => {
     expect(combinarPavos(9.5, 6, false)).toEqual(completo(6, 2));
