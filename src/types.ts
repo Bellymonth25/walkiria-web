@@ -25,7 +25,7 @@ export interface Producto {
   nuevo?: boolean;
   /** Pavo entero: se pide completo o medio, no por kilo. */
   pavoEntero?: boolean;
-  /** Mínimo de kilos de este pavo completo, si es distinto al general (ej. el relleno empieza en 6 kg). */
+  /** Mínimo de kilos de este pavo completo, si es distinto al general (ej. el relleno empieza en 4 kg). */
   kgMinimoCompleto?: number;
   /** Pavo que solo se vende completo (sin medio pavo), como el ahumado. */
   soloCompleto?: boolean;
@@ -194,7 +194,7 @@ export interface Linea {
   /** kg o número de piezas. En pavos enteros siempre 1: cada pavo es su propia línea. */
   cantidad: number;
   tamano: TamanoPavo;
-  /** Solo pavo completo: kilos aproximados por pavo (mínimo 6). */
+  /** Solo pavo completo: kilos aproximados por pavo (mínimo 4). */
   kgPorPavo: number;
   presentacion: Presentacion;
   /** Maquila: qué carne trae el cliente ("" = todavía no elige). */

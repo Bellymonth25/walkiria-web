@@ -55,7 +55,7 @@ export const temporada: Temporada = {
 /** Pavos enteros. */
 export const pavo = {
   /** Mínimo de un pavo completo. */
-  kgMinimoCompleto: 6,
+  kgMinimoCompleto: 4,
   /** Lo más que se sugiere por pavo (más grandes son difíciles de conseguir): arriba de esto se reparte en varios. */
   kgMaximoSugerido: 9,
   /** Medio pavo pesa entre 3 y 4 kg; para el estimado se usa el punto medio. */

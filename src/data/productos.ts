@@ -25,7 +25,7 @@ export const categorias: readonly Categoria[] = [
 ];
 
 export const productos: readonly Producto[] = [
-  { id: "pavo-relleno", nombre: "Pavo Relleno", categoria: "pavo", unidad: "kg", precio: 400, descripcion: "Con nuestro relleno tradicional de carne de cerdo y res, especias y fruta seca.", clasico: true, pavoEntero: true, kgMinimoCompleto: 6, firebaseIds: ["PROD_001"], ...foto("pavo-relleno") },
+  { id: "pavo-relleno", nombre: "Pavo Relleno", categoria: "pavo", unidad: "kg", precio: 400, descripcion: "Con nuestro relleno tradicional de carne de cerdo y res, especias y fruta seca.", clasico: true, pavoEntero: true, kgMinimoCompleto: 4, firebaseIds: ["PROD_001"], ...foto("pavo-relleno") },
   { id: "pavo-adobado", nombre: "Pavo Adobado", categoria: "pavo", unidad: "kg", precio: 400, descripcion: "Enchilado.", pavoEntero: true, firebaseIds: ["PROD_002"], ...foto("pavo-adobado") },
   { id: "pavo-ahumado", nombre: "Pavo Ahumado", categoria: "pavo", unidad: "kg", precio: 400, pavoEntero: true, soloCompleto: true, firebaseIds: ["PROD_003"], ...foto("pavo-ahumado") },
   // Con Firestore, la descripción se arma con las versiones que estén en el panel.
