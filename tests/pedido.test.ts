@@ -19,9 +19,9 @@ const base: Pedido = { lineas: {}, nombre: "", modo: "tienda", alcaldia: "", dir
 const ctx = { catalogo: productos, zonas: temporada.zonas, nombreDia: "Miércoles 23 de diciembre", tardio: false };
 
 describe("líneas nuevas", () => {
-  it("los pavos empiezan completos y en bolsa o caja; todos desde 6 kg", () => {
-    expect(nuevaLinea(pavoR)).toMatchObject({ cantidad: 1, tamano: "completo", kgPorPavo: 6, presentacion: "bolsa" });
-    expect(nuevaLinea(prod("pavo-adobado"))).toMatchObject({ cantidad: 1, tamano: "completo", kgPorPavo: 6, presentacion: "bolsa" });
+  it("los pavos empiezan completos y en bolsa o caja; todos desde 4 kg", () => {
+    expect(nuevaLinea(pavoR)).toMatchObject({ cantidad: 1, tamano: "completo", kgPorPavo: 4, presentacion: "bolsa" });
+    expect(nuevaLinea(prod("pavo-adobado"))).toMatchObject({ cantidad: 1, tamano: "completo", kgPorPavo: 4, presentacion: "bolsa" });
   });
   it("lo demás empieza en acrílico", () => {
     expect(nuevaLinea(lomo).presentacion).toBe("acrilico");
@@ -40,13 +40,13 @@ describe("cantidades", () => {
     expect(normalizarCantidad(lomo, 0.1)).toBe(0.25);
     expect(normalizarCantidad(strudel, 2.6)).toBe(3);
     expect(normalizarCantidad(lomo, -1)).toBeNull();
-    expect(normalizarKgPavo(prod("pavo-adobado"), 4)).toBe(6);
+    expect(normalizarKgPavo(prod("pavo-adobado"), 3)).toBe(4);
     expect(normalizarKgPavo(prod("pavo-adobado"), 6.3)).toBe(6.5);
-    // Todos los pavos empiezan en 6 kg.
-    expect(normalizarKgPavo(prod("pavo-relleno"), 5)).toBe(6);
+    // Todos los pavos empiezan en 4 kg.
+    expect(normalizarKgPavo(prod("pavo-relleno"), 5)).toBe(5);
     expect(normalizarKgPavo(prod("pavo-relleno"), 6.3)).toBe(6.5);
-    expect(nuevaLinea(prod("pavo-relleno")).kgPorPavo).toBe(6);
-    expect(nuevaLinea(prod("pavo-ahumado")).kgPorPavo).toBe(6);
+    expect(nuevaLinea(prod("pavo-relleno")).kgPorPavo).toBe(4);
+    expect(nuevaLinea(prod("pavo-ahumado")).kgPorPavo).toBe(4);
   });
 });
 
@@ -284,10 +284,10 @@ describe("calculadora de cena", () => {
     expect(repartirCarne(0, 2)).toEqual([]);
   });
   it("reparte la carne en pavos de máximo 9 kg", () => {
-    expect(pavosPara(3)).toEqual([{ tamano: "medio", kgPorPavo: 6 }]);
-    expect(pavosPara(5.5, 6)).toEqual([{ tamano: "medio", kgPorPavo: 6 }]);
+    expect(pavosPara(3)).toEqual([{ tamano: "medio", kgPorPavo: 4 }]);
+    expect(pavosPara(3.5, 4)).toEqual([{ tamano: "medio", kgPorPavo: 4 }]);
     // El ahumado no tiene medio pavo: si pide poco, se le da uno completo del mínimo.
-    expect(pavosPara(3, 6, false)).toEqual([{ tamano: "completo", kgPorPavo: 6 }]);
+    expect(pavosPara(3, 4, false)).toEqual([{ tamano: "completo", kgPorPavo: 4 }]);
     expect(pavosPara(7.2, 6)).toEqual([{ tamano: "completo", kgPorPavo: 7.5 }]);
     expect(pavosPara(7.2)).toEqual([{ tamano: "completo", kgPorPavo: 7.5 }]);
     expect(pavosPara(14)).toEqual([{ tamano: "completo", kgPorPavo: 7 }, { tamano: "completo", kgPorPavo: 7 }]);
