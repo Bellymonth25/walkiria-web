@@ -91,7 +91,7 @@ const base = `${import.meta.env.BASE_URL}volante/`;
  * Versión del volante. Los archivos conservan su nombre, así que el navegador puede seguir mostrando
  * la imagen vieja que guardó. Al cambiar el volante, sube esta versión y la de index.html (?v=…).
  */
-const VERSION_VOLANTE = "20261226";
+const VERSION_VOLANTE = "20261226b";
 const archivoVolante = (nombre: string) => `${base}${nombre}?v=${VERSION_VOLANTE}`;
 const abrirVolante = () =>
   visor.abrir([
