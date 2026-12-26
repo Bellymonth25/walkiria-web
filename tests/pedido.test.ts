@@ -339,7 +339,11 @@ describe("zonas de envío", () => {
   it("el mensaje lleva alcaldía y zona, o pide confirmar el envío", () => {
     const p: Pedido = { ...base, lineas: { "lomo-adobado": linea(lomo, { cantidad: 2 }) }, nombre: "Ana", modo: "domicilio", direccion: "Calle 1" };
     const ctxZ = { ...ctx, zonas: temporada.zonas };
-    expect(mensaje({ ...p, alcaldia: "Coyoacán" }, ctxZ)).toContain("Entrega: A domicilio, Coyoacán (Zona Sur)");
+    const sur = mensaje({ ...p, alcaldia: "Coyoacán" }, ctxZ);
+    expect(sur).toContain("Entrega: A domicilio, Coyoacán (Zona Sur)");
+    expect(sur).toContain("disponible todo el día");
+    expect(sur).toContain("se cancela y no se envía");
+    expect(mensaje({ ...p, modo: "tienda" }, ctxZ)).not.toContain("disponible todo el día");
     const otra = mensaje({ ...p, alcaldia: "otra" }, ctxZ);
     expect(otra).toContain("otra zona");
     expect(otra).toContain("Total estimado: $880 más envío por confirmar");

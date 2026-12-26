@@ -382,6 +382,11 @@ export function mensaje(pedido: Pedido, ctx: ContextoMensaje): string {
     if (pedido.referencias.trim()) lineas.push(`Referencias: ${pedido.referencias.trim()}`);
   }
   lineas.push(`Día: ${ctx.nombreDia}${ctx.diaSujeto ? " (sujeto a disponibilidad)" : ""}`);
+  if (pedido.modo === "domicilio") {
+    lineas.push(
+      "Entiendo que no hay hora de llegada y debo estar disponible todo el día, y que debo liquidar el 100% a más tardar 1 día antes de la entrega o el pedido se cancela y no se envía.",
+    );
+  }
   if (pedido.nota.trim()) lineas.push(`Nota del pedido: ${pedido.nota.trim()}`);
   // Con empaques de costo se desglosa de dónde sale el total: productos + charolas o bolsas (+ envío).
   const { productos: sub, empaques: emp } = resumenEmpaques(pedido, ctx.catalogo);
